@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 from datetime import datetime
@@ -17,12 +18,14 @@ def save_state(state):
 
 def _context_hash(packet):
     s = packet["sensor_readings"]
-    return hash((
-        s.get("htf_trend_bias"),
-        s.get("zigzag_direction"),
-        s.get("local_ema_stack"),
-        s.get("zigzag_valid"),
-    ))
+    payload = {
+        "htf_trend_bias": s.get("htf_trend_bias"),
+        "zigzag_direction": s.get("zigzag_direction"),
+        "local_ema_stack": s.get("local_ema_stack"),
+        "zigzag_valid": s.get("zigzag_valid"),
+    }
+    serialized = json.dumps(payload, sort_keys=True)
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
 
 def should_audit(packet):
