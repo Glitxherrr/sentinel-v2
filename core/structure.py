@@ -7,6 +7,15 @@ def detect_structure(
     atr_multiplier=2.0,
     atr_length=14
 ):
+    if not klines:
+        return {
+            "state": "NEUTRAL",
+            "zigzag_signal": None,
+            "invalidation": None,
+            "atr": None,
+            "supply_zone": None
+        }
+
     closes = [k["close"] for k in klines]
     highs = [k["high"] for k in klines]
     lows = [k["low"] for k in klines]
@@ -21,7 +30,10 @@ def detect_structure(
     for i in range(1, len(closes)):
         price = closes[i]
 
-        percent_move = abs(price - last_pivot_price) / last_pivot_price * 100
+        if last_pivot_price == 0:
+            percent_move = 0
+        else:
+            percent_move = abs(price - last_pivot_price) / last_pivot_price * 100
         atr_move = atr_multiplier * atr_value if atr_value else 0
 
         reversal_hit = (

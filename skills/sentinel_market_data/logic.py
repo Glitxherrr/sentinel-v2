@@ -20,7 +20,7 @@ def get_market_intelligence(symbol: str, interval: str = "1h"):
     ema_14 = ema(closes, 14)
     ema_21 = ema(closes, 21)
 
-    if ema_9 and ema_14 and ema_21:
+    if ema_9 is not None and ema_14 is not None and ema_21 is not None:
         if ema_9 > ema_14 > ema_21:
             local_ema_stack = "BULLISH"
         elif ema_9 < ema_14 < ema_21:
@@ -52,7 +52,7 @@ def get_market_intelligence(symbol: str, interval: str = "1h"):
     htf_ema_50 = ema(htf_closes, 50)
     htf_ema_200 = ema(htf_closes, 200)
 
-    if htf_ema_50 and htf_ema_200:
+    if htf_ema_50 is not None and htf_ema_200 is not None:
         htf_bias = "BULLISH" if htf_ema_50 > htf_ema_200 else "BEARISH"
     else:
         htf_bias = "UNKNOWN"
